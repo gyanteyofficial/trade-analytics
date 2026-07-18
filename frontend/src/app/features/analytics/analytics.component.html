@@ -1,0 +1,92 @@
+<div class="page-container">
+  <div class="page-header">
+    <div><h1>Analytics</h1><p>Deep dive into your trading performance</p></div>
+  </div>
+
+  <!-- Key metrics grid -->
+  <div class="metrics-grid">
+    <div class="metric-card" *ngFor="let m of [
+      {label:'Win Rate', value: a.winRate + '%', icon:'military_tech', color:'success'},
+      {label:'Profit Factor', value: a.profitFactor.toFixed(2), icon:'trending_up', color:'success'},
+      {label:'Expectancy', value: '₹'+a.expectancy, icon:'functions', color:'default'},
+      {label:'Risk Reward', value: a.riskRewardRatio.toFixed(2), icon:'balance', color:'default'},
+      {label:'Max Drawdown', value: fmt(a.maxDrawdown), icon:'trending_down', color:'error'},
+      {label:'Total Trades', value: a.totalTrades+'', icon:'receipt_long', color:'default'},
+      {label:'Avg Win', value: '₹'+a.averageWin.toLocaleString(), icon:'arrow_upward', color:'success'},
+      {label:'Avg Loss', value: '₹'+abs(a.averageLoss).toLocaleString(), icon:'arrow_downward', color:'error'},
+      {label:'Largest Win', value: '₹'+a.largestWin.toLocaleString(), icon:'emoji_events', color:'success'},
+      {label:'Largest Loss', value: '₹'+abs(a.largestLoss).toLocaleString(), icon:'warning', color:'error'},
+      {label:'Avg Hold Time', value: fmtTime(a.averageHoldingTime), icon:'timer', color:'default'},
+      {label:'Broker Charges', value: '₹'+a.totalBrokerCharges.toLocaleString(), icon:'price_change', color:'warning'},
+    ]">
+      <div class="metric-icon" [class]="'ic-'+m.color"><mat-icon>{{ m.icon }}</mat-icon></div>
+      <div class="metric-label">{{ m.label }}</div>
+      <div class="metric-value" [class.positive]="m.color==='success'" [class.negative]="m.color==='error'">{{ m.value }}</div>
+    </div>
+  </div>
+
+  <mat-tab-group>
+    <!-- Weekday Performance -->
+    <mat-tab label="By Weekday">
+      <div class="tab-content">
+        <div class="chart-wrapper">
+          <div class="chart-title">Performance by Day of Week</div>
+          <apx-chart [series]="weekdaySeries" [chart]="weekdayOptions.chart" [plotOptions]="weekdayOptions.plotOptions"
+            [colors]="weekdayOptions.colors" [xaxis]="weekdayOptions.xaxis" [yaxis]="weekdayOptions.yaxis"
+            [grid]="weekdayOptions.grid" [tooltip]="weekdayOptions.tooltip" [dataLabels]="weekdayOptions.dataLabels" />
+        </div>
+        <div class="weekday-table">
+          @for (w of weekdayPerf; track w.day) {
+            <div class="weekday-row">
+              <span class="day-name">{{ w.day }}</span>
+              <span class="day-trades">{{ w.trades }} trades</span>
+              <span class="day-wr">{{ w.winRate }}% WR</span>
+              <span [class]="w.pnl >= 0 ? 'positive' : 'negative'" class="day-pnl">{{ fmt(w.pnl) }}</span>
+            </div>
+          }
+        </div>
+      </div>
+    </mat-tab>
+
+    <!-- Instrument Performance -->
+    <mat-tab label="By Instrument">
+      <div class="tab-content">
+        <table mat-table [dataSource]="instrumentPerf" class="instr-table">
+          <ng-container matColumnDef="symbol">
+            <th mat-header-cell *matHeaderCellDef>Instrument</th>
+            <td mat-cell *matCellDef="let r"><strong>{{ r.symbol }}</strong></td>
+          </ng-container>
+          <ng-container matColumnDef="trades">
+            <th mat-header-cell *matHeaderCellDef>Trades</th>
+            <td mat-cell *matCellDef="let r">{{ r.trades }}</td>
+          </ng-container>
+          <ng-container matColumnDef="winRate">
+            <th mat-header-cell *matHeaderCellDef>Win Rate</th>
+            <td mat-cell *matCellDef="let r">{{ r.winRate }}%</td>
+          </ng-container>
+          <ng-container matColumnDef="pnl">
+            <th mat-header-cell *matHeaderCellDef>Net PnL</th>
+            <td mat-cell *matCellDef="let r" [class.positive]="r.pnl>=0" [class.negative]="r.pnl<0">
+              <strong>{{ fmt(r.pnl) }}</strong>
+            </td>
+          </ng-container>
+          <tr mat-header-row *matHeaderRowDef="instrCols"></tr>
+          <tr mat-row *matRowDef="let r; columns: instrCols;"></tr>
+        </table>
+      </div>
+    </mat-tab>
+
+    <!-- Hourly heatmap -->
+    <mat-tab label="Hourly Heatmap">
+      <div class="tab-content">
+        <div class="chart-wrapper">
+          <div class="chart-title">Hourly PnL Heatmap</div>
+          <div class="chart-subtitle">Performance by hour and day</div>
+          <apx-chart [series]="heatmapSeries" [chart]="heatmapOptions.chart"
+            [colors]="heatmapOptions.colors" [dataLabels]="heatmapOptions.dataLabels"
+            [grid]="heatmapOptions.grid" [tooltip]="heatmapOptions.tooltip" />
+        </div>
+      </div>
+    </mat-tab>
+  </mat-tab-group>
+</div>

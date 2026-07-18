@@ -1,0 +1,19 @@
+.profile-layout { display: grid; grid-template-columns: 260px 1fr; gap: 24px; align-items: start; @media (max-width: 768px) { grid-template-columns: 1fr; } }
+
+.profile-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm); padding: 28px 20px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 8px;
+  .avatar { position: relative; margin-bottom: 8px; .avatar-icon { font-size: 80px; width: 80px; height: 80px; color: var(--text-secondary); } .avatar-edit { position: absolute; bottom: 0; right: 0; } }
+  h2 { font-size: 18px; font-weight: 700; color: var(--text); }
+  p { font-size: 13px; color: var(--text-secondary); }
+  .role-badge { font-size: 11px; font-weight: 600; background: rgba(21,101,192,0.1); color: var(--primary); padding: 3px 10px; border-radius: 10px; }
+}
+
+.profile-stats { display: flex; gap: 0; border: 1px solid var(--border); border-radius: var(--radius-sm); overflow: hidden; margin-top: 12px; width: 100%; }
+.pstat { flex: 1; padding: 10px 8px; text-align: center; border-right: 1px solid var(--border); &:last-child { border-right: none; } strong { display: block; font-size: 16px; font-weight: 700; color: var(--text); } span { font-size: 11px; color: var(--text-secondary); } }
+
+.profile-form { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 24px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 24px; }
+.form-section { display: flex; flex-direction: column; gap: 8px; h3 { font-size: 13px; font-weight: 600; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 8px; } }
+.w-full { width: 100%; }
+
+.danger-zone { border-top: 1px solid var(--border); padding-top: 20px; h3 { font-size: 13px; font-weight: 600; color: var(--error); margin-bottom: 12px; } button mat-icon { margin-right: 6px; font-size: 18px; vertical-align: middle; } }

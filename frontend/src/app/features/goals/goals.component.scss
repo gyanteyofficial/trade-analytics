@@ -1,0 +1,60 @@
+.goals-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 16px;
+}
+
+.goal-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  &.status-achieved { border-top: 3px solid var(--success); }
+  &.status-active   { border-top: 3px solid var(--primary); }
+  &.status-failed   { border-top: 3px solid var(--error); }
+}
+
+.goal-top {
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;
+  h3 { font-size: 15px; font-weight: 600; color: var(--text); }
+  .goal-period { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
+}
+
+.status-badge {
+  font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 12px; white-space: nowrap;
+  &.positive { background: var(--success-light); color: var(--success); }
+  &.negative { background: var(--error-light); color: var(--error); }
+  &.primary  { background: rgba(21,101,192,0.1); color: var(--primary); }
+  &.neutral  { background: var(--surface-2); color: var(--text-secondary); }
+}
+
+.goal-values {
+  display: flex; gap: 0; border: 1px solid var(--border); border-radius: var(--radius-sm); overflow: hidden;
+  .val-current, .val-target, .val-pct {
+    flex: 1; padding: 10px; display: flex; flex-direction: column; gap: 2px; align-items: center;
+    border-right: 1px solid var(--border); &:last-child { border-right: none; }
+    .val-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.4px; color: var(--text-secondary); }
+    strong { font-size: 14px; font-weight: 700; color: var(--text); }
+  }
+}
+
+.goal-achieved {
+  display: flex; align-items: center; gap: 6px; color: var(--success); font-size: 13px; font-weight: 600;
+  background: var(--success-light); padding: 8px 12px; border-radius: var(--radius-sm);
+  mat-icon { font-size: 18px; width: 18px; height: 18px; }
+}
+
+.goal-add {
+  border: 2px dashed var(--border); border-radius: var(--radius-md); padding: 32px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+  cursor: pointer; transition: all 0.2s; color: var(--text-secondary);
+  mat-icon { font-size: 36px; width: 36px; height: 36px; opacity: 0.4; }
+  p { font-size: 14px; font-weight: 500; }
+  small { font-size: 12px; text-align: center; }
+  &:hover { border-color: var(--primary); color: var(--primary); }
+}

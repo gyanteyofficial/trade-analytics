@@ -1,0 +1,58 @@
+.summary-chips {
+  display: flex; gap: 12px; margin-bottom: 24px; flex-wrap: wrap;
+  .chip {
+    display: flex; align-items: center; gap: 6px; padding: 8px 16px;
+    border-radius: 20px; font-size: 13px; font-weight: 500;
+    mat-icon { font-size: 18px; width: 18px; height: 18px; }
+    &.high   { background: var(--error-light); color: var(--error); }
+    &.medium { background: var(--warning-light); color: var(--warning); }
+    &.low    { background: rgba(21,101,192,0.08); color: var(--primary); }
+  }
+}
+
+.mistakes-list { display: flex; flex-direction: column; gap: 12px; }
+
+.mistake-panel {
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius-md) !important;
+  box-shadow: var(--shadow-sm) !important;
+  background: var(--surface) !important;
+
+  &.sev-high   { border-left: 4px solid var(--error) !important; }
+  &.sev-medium { border-left: 4px solid var(--warning) !important; }
+  &.sev-low    { border-left: 4px solid var(--primary) !important; }
+}
+
+.panel-title {
+  display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 14px; color: var(--text);
+}
+
+.sev-icon {
+  &.sev-high   { color: var(--error); }
+  &.sev-medium { color: var(--warning); }
+  &.sev-low    { color: var(--primary); }
+}
+
+.sev-badge {
+  font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 10px; margin-right: 12px;
+  &.sev-high   { background: var(--error-light); color: var(--error); }
+  &.sev-medium { background: var(--warning-light); color: var(--warning); }
+  &.sev-low    { background: rgba(21,101,192,0.08); color: var(--primary); }
+}
+
+.impact { font-size: 13px; font-weight: 600; &.negative { color: var(--error); } }
+
+.panel-body { padding: 8px 0 4px; display: flex; flex-direction: column; gap: 14px; }
+
+.info-row {
+  display: flex; gap: 12px; align-items: flex-start;
+  mat-icon { color: var(--text-secondary); font-size: 20px; margin-top: 2px; flex-shrink: 0; }
+  .info-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-secondary); font-weight: 500; margin-bottom: 2px; }
+  .info-val { font-size: 13px; color: var(--text); line-height: 1.5; }
+  .suggestion { color: var(--success); font-weight: 500; }
+}
+
+.meta-row {
+  display: flex; gap: 24px; padding-top: 8px; border-top: 1px solid var(--border);
+  .meta { display: flex; flex-direction: column; gap: 2px; span { font-size: 11px; color: var(--text-secondary); } strong { font-size: 13px; color: var(--text); } }
+}

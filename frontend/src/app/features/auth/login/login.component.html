@@ -1,0 +1,75 @@
+<div class="auth-page">
+  <div class="auth-card">
+    <!-- Brand -->
+    <div class="auth-brand">
+      <div class="brand-icon"><mat-icon>show_chart</mat-icon></div>
+      <h1>TradeAnalytics</h1>
+      <p>Professional trading performance platform</p>
+    </div>
+
+    <h2>Welcome back</h2>
+    <p class="subtitle">Sign in to your account</p>
+
+    <!-- Error -->
+    @if (error()) {
+      <div class="alert-error">
+        <mat-icon>error_outline</mat-icon> {{ error() }}
+      </div>
+    }
+
+    <form [formGroup]="form" (ngSubmit)="submit()" class="auth-form">
+      <mat-form-field appearance="outline" class="w-full">
+        <mat-label>Email</mat-label>
+        <input matInput formControlName="email" type="email" placeholder="you@example.com" autocomplete="email">
+        <mat-icon matPrefix>email</mat-icon>
+        @if (form.get('email')?.hasError('required') && form.get('email')?.touched) {
+          <mat-error>Email is required</mat-error>
+        }
+        @if (form.get('email')?.hasError('email') && form.get('email')?.touched) {
+          <mat-error>Enter a valid email</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="w-full">
+        <mat-label>Password</mat-label>
+        <input matInput formControlName="password" [type]="showPass() ? 'text' : 'password'" autocomplete="current-password">
+        <mat-icon matPrefix>lock</mat-icon>
+        <button type="button" mat-icon-button matSuffix (click)="showPass.set(!showPass())">
+          <mat-icon>{{ showPass() ? 'visibility_off' : 'visibility' }}</mat-icon>
+        </button>
+        @if (form.get('password')?.hasError('required') && form.get('password')?.touched) {
+          <mat-error>Password is required</mat-error>
+        }
+      </mat-form-field>
+
+      <div class="form-row">
+        <mat-checkbox color="primary">Remember me</mat-checkbox>
+        <a href="#" class="forgot-link">Forgot password?</a>
+      </div>
+
+      <button mat-flat-button color="primary" type="submit" class="submit-btn" [disabled]="loading()">
+        @if (loading()) {
+          <mat-spinner diameter="20" />
+        } @else {
+          Sign In
+        }
+      </button>
+    </form>
+
+    <p class="auth-footer">
+      Don't have an account? <a routerLink="/auth/register">Create account</a>
+    </p>
+
+    <!-- Demo hint -->
+    <div class="demo-hint">
+      <mat-icon>info</mat-icon>
+      Demo: use any email + password (min 6 chars)
+    </div>
+  </div>
+
+  <!-- Background decoration -->
+  <div class="auth-bg">
+    <div class="bg-blob bg-blob-1"></div>
+    <div class="bg-blob bg-blob-2"></div>
+  </div>
+</div>

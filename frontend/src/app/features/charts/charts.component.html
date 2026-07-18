@@ -1,0 +1,58 @@
+<div class="page-container">
+  <div class="page-header">
+    <div><h1>Charts</h1><p>Interactive trading performance visualizations</p></div>
+  </div>
+
+  <mat-tab-group>
+    <mat-tab label="Equity Curve">
+      <div class="tab-body">
+        <div class="chart-wrapper">
+          <div class="chart-title">Cumulative Equity Curve</div>
+          <div class="chart-subtitle">Running total PnL over time</div>
+          <apx-chart [series]="equitySeries" [chart]="equityOptions.chart" [stroke]="equityOptions.stroke"
+            [fill]="equityOptions.fill" [colors]="equityOptions.colors" [xaxis]="equityOptions.xaxis"
+            [yaxis]="equityOptions.yaxis" [grid]="equityOptions.grid" [tooltip]="equityOptions.tooltip"
+            [dataLabels]="equityOptions.dataLabels" [annotations]="equityOptions.annotations" />
+        </div>
+      </div>
+    </mat-tab>
+
+    <mat-tab label="Daily PnL">
+      <div class="tab-body">
+        <div class="chart-wrapper">
+          <div class="chart-title">Daily PnL Bar Chart</div>
+          <div class="chart-subtitle">Green = profit day, Red = loss day</div>
+          <apx-chart [series]="dailySeries" [chart]="dailyOptions.chart" [plotOptions]="dailyOptions.plotOptions"
+            [colors]="dailyOptions.colors" [xaxis]="dailyOptions.xaxis" [yaxis]="dailyOptions.yaxis"
+            [grid]="dailyOptions.grid" [tooltip]="dailyOptions.tooltip" [dataLabels]="dailyOptions.dataLabels" />
+        </div>
+      </div>
+    </mat-tab>
+
+    <mat-tab label="Drawdown">
+      <div class="tab-body">
+        <div class="chart-wrapper">
+          <div class="chart-title">Drawdown Curve</div>
+          <div class="chart-subtitle">% decline from peak equity</div>
+          <apx-chart [series]="drawdownSeries" [chart]="drawdownOptions.chart" [stroke]="drawdownOptions.stroke"
+            [fill]="drawdownOptions.fill" [colors]="drawdownOptions.colors" [xaxis]="drawdownOptions.xaxis"
+            [yaxis]="drawdownOptions.yaxis" [grid]="drawdownOptions.grid" [tooltip]="drawdownOptions.tooltip"
+            [dataLabels]="drawdownOptions.dataLabels" />
+        </div>
+      </div>
+    </mat-tab>
+
+    <mat-tab label="PnL Distribution">
+      <div class="tab-body">
+        <div class="chart-wrapper">
+          <div class="chart-title">Profit / Loss Distribution</div>
+          <div class="chart-subtitle">Frequency of trade outcomes by PnL bucket</div>
+          <apx-chart [series]="distSeries" [chart]="distOptions.chart" [plotOptions]="distOptions.plotOptions"
+            [colors]="distOptions.colors" [xaxis]="distOptions.xaxis" [yaxis]="distOptions.yaxis"
+            [grid]="distOptions.grid" [tooltip]="distOptions.tooltip" [dataLabels]="distOptions.dataLabels"
+            [legend]="distOptions.legend" />
+        </div>
+      </div>
+    </mat-tab>
+  </mat-tab-group>
+</div>

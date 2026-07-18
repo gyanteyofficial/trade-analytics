@@ -1,0 +1,212 @@
+<div class="dashboard">
+  <!-- ── Header ─────────────────────────────────────── -->
+  <div class="page-header">
+    <div>
+      <h1>Dashboard</h1>
+      <p>Your trading performance at a glance · July 2026</p>
+    </div>
+    <div class="header-actions">
+      <button mat-stroked-button routerLink="/broker">
+        <mat-icon>sync</mat-icon> Sync Trades
+      </button>
+      <button mat-flat-button color="primary" routerLink="/reports">
+        <mat-icon>download</mat-icon> Export Report
+      </button>
+    </div>
+  </div>
+
+  <!-- ── Stat Cards ─────────────────────────────────── -->
+  <div class="stats-grid">
+    <app-stat-card
+      title="Today's PnL"
+      [value]="formatCurrency(a.todayPnl)"
+      icon="today"
+      [sub]="'+5.2% vs yesterday'"
+      [trend]="a.todayPnl >= 0 ? 'up' : 'down'"
+      [color]="a.todayPnl >= 0 ? 'success' : 'error'" />
+
+    <app-stat-card
+      title="Total PnL"
+      [value]="formatCurrency(a.totalPnl)"
+      icon="account_balance_wallet"
+      [sub]="'Net after charges & taxes'"
+      [trend]="a.totalPnl >= 0 ? 'up' : 'down'"
+      [color]="a.totalPnl >= 0 ? 'success' : 'error'" />
+
+    <app-stat-card
+      title="Win Rate"
+      [value]="a.winRate + '%'"
+      icon="military_tech"
+      [sub]="a.winningTrades + ' wins / ' + a.totalTrades + ' trades'"
+      trend="up"
+      color="default" />
+
+    <app-stat-card
+      title="Profit Factor"
+      [value]="a.profitFactor.toFixed(2)"
+      icon="trending_up"
+      [sub]="'Expectancy ₹' + a.expectancy"
+      trend="up"
+      color="default" />
+
+    <app-stat-card
+      title="Max Drawdown"
+      [value]="formatCurrency(a.maxDrawdown)"
+      icon="trending_down"
+      [sub]="'Current: ' + formatCurrency(a.currentDrawdown)"
+      trend="down"
+      color="error" />
+  </div>
+
+  <!-- ── Charts row ─────────────────────────────────── -->
+  <div class="charts-row">
+    <!-- Equity curve -->
+    <div class="chart-wrapper equity-chart">
+      <div class="chart-title">Equity Curve</div>
+      <div class="chart-subtitle">Cumulative PnL over time</div>
+      <apx-chart
+        [series]="equitySeries"
+        [chart]="equityOptions.chart"
+        [stroke]="equityOptions.stroke"
+        [fill]="equityOptions.fill"
+        [colors]="equityOptions.colors"
+        [xaxis]="equityOptions.xaxis"
+        [yaxis]="equityOptions.yaxis"
+        [grid]="equityOptions.grid"
+        [tooltip]="equityOptions.tooltip"
+        [dataLabels]="equityOptions.dataLabels" />
+    </div>
+
+    <!-- Win/Loss Pie -->
+    <div class="chart-wrapper pie-chart">
+      <div class="chart-title">Win / Loss Split</div>
+      <div class="chart-subtitle">{{ a.totalTrades }} total trades</div>
+      <apx-chart
+        [series]="pieSeries"
+        [chart]="pieOptions.chart"
+        [labels]="pieOptions.labels"
+        [colors]="pieOptions.colors"
+        [legend]="pieOptions.legend"
+        [plotOptions]="pieOptions.plotOptions"
+        [dataLabels]="pieOptions.dataLabels"
+        [tooltip]="pieOptions.tooltip" />
+    </div>
+  </div>
+
+  <!-- ── Monthly PnL ────────────────────────────────── -->
+  <div class="chart-wrapper">
+    <div class="chart-title">Monthly PnL (2026)</div>
+    <div class="chart-subtitle">Month-by-month breakdown</div>
+    <apx-chart
+      [series]="monthlySeries"
+      [chart]="monthlyOptions.chart"
+      [plotOptions]="monthlyOptions.plotOptions"
+      [colors]="monthlyOptions.colors"
+      [xaxis]="monthlyOptions.xaxis"
+      [yaxis]="monthlyOptions.yaxis"
+      [grid]="monthlyOptions.grid"
+      [tooltip]="monthlyOptions.tooltip"
+      [dataLabels]="monthlyOptions.dataLabels" />
+  </div>
+
+  <!-- ── Bottom row ─────────────────────────────────── -->
+  <div class="bottom-row">
+
+    <!-- Recent Trades -->
+    <div class="bottom-card">
+      <div class="card-header">
+        <h3>Recent Trades</h3>
+        <a mat-button routerLink="/trades">View All</a>
+      </div>
+      <div class="table-wrap">
+        <table mat-table [dataSource]="recentTrades" class="trades-table">
+          <ng-container matColumnDef="symbol">
+            <th mat-header-cell *matHeaderCellDef>Symbol</th>
+            <td mat-cell *matCellDef="let t">
+              <div class="symbol-cell">
+                <span class="symbol">{{ t.symbol }}</span>
+                <span class="segment">{{ t.segment }}</span>
+              </div>
+            </td>
+          </ng-container>
+          <ng-container matColumnDef="type">
+            <th mat-header-cell *matHeaderCellDef>Type</th>
+            <td mat-cell *matCellDef="let t">
+              <span [class]="t.tradeType === 'BUY' ? 'badge-positive' : 'badge-negative'">{{ t.tradeType }}</span>
+            </td>
+          </ng-container>
+          <ng-container matColumnDef="qty">
+            <th mat-header-cell *matHeaderCellDef>Qty</th>
+            <td mat-cell *matCellDef="let t">{{ t.quantity }}</td>
+          </ng-container>
+          <ng-container matColumnDef="price">
+            <th mat-header-cell *matHeaderCellDef>Price</th>
+            <td mat-cell *matCellDef="let t">₹{{ t.executedPrice | number:'1.0-2' }}</td>
+          </ng-container>
+          <ng-container matColumnDef="pnl">
+            <th mat-header-cell *matHeaderCellDef>Net PnL</th>
+            <td mat-cell *matCellDef="let t" [class.positive]="t.netPnl >= 0" [class.negative]="t.netPnl < 0">
+              {{ formatCurrency(t.netPnl) }}
+            </td>
+          </ng-container>
+          <ng-container matColumnDef="time">
+            <th mat-header-cell *matHeaderCellDef>Date</th>
+            <td mat-cell *matCellDef="let t" class="text-secondary">{{ t.executionTime | date:'dd MMM' }}</td>
+          </ng-container>
+          <tr mat-header-row *matHeaderRowDef="tradeCols"></tr>
+          <tr mat-row *matRowDef="let row; columns: tradeCols;"></tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- Right column -->
+    <div class="right-col">
+      <!-- Detected Mistakes -->
+      <div class="bottom-card">
+        <div class="card-header">
+          <h3>Detected Mistakes</h3>
+          <a mat-button routerLink="/mistakes">View All</a>
+        </div>
+        @for (m of mistakes; track m.id) {
+          <div class="mistake-item">
+            <div class="mistake-header">
+              <span class="mistake-title">{{ m.title }}</span>
+              <span class="badge-{{ m.severity === 'HIGH' ? 'negative' : m.severity === 'MEDIUM' ? 'warning' : 'positive' }}">
+                {{ m.severity }}
+              </span>
+            </div>
+            <p class="mistake-reason">{{ m.reason }}</p>
+            <span class="mistake-impact" [class.negative]="m.pnlImpact < 0">
+              Impact: {{ formatCurrency(m.pnlImpact) }}
+            </span>
+          </div>
+          @if (!$last) { <mat-divider /> }
+        }
+      </div>
+
+      <!-- Goals -->
+      <div class="bottom-card goals-card">
+        <div class="card-header">
+          <h3>Goals Progress</h3>
+          <a mat-button routerLink="/goals">View All</a>
+        </div>
+        @for (g of goals; track g.id) {
+          <div class="goal-item">
+            <div class="goal-header">
+              <span class="goal-title">{{ g.title }}</span>
+              <span class="goal-pct">{{ g.progressPercent.toFixed(0) }}%</span>
+            </div>
+            <mat-progress-bar
+              mode="determinate"
+              [value]="g.progressPercent"
+              [color]="g.progressPercent >= 100 ? 'primary' : 'primary'" />
+            <div class="goal-values">
+              <span>{{ formatCurrency(g.currentValue) }}</span>
+              <span class="text-secondary">/ {{ formatCurrency(g.targetValue) }}</span>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</div>

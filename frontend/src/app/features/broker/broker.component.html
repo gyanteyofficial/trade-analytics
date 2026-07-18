@@ -1,0 +1,73 @@
+<div class="page-container">
+  <div class="page-header">
+    <div><h1>Broker Connections</h1><p>Manage your trading account integrations</p></div>
+  </div>
+
+  <!-- Connected accounts -->
+  @if (accounts().length) {
+    <section class="section">
+      <h2>Connected Accounts</h2>
+      @for (acc of accounts(); track acc.id) {
+        <div class="account-card" [class.connected]="acc.status === 'CONNECTED'">
+          <div class="account-info">
+            <div class="account-logo">💹</div>
+            <div class="account-details">
+              <strong>{{ acc.brokerDisplayName }}</strong>
+              <span class="account-id">Client ID: {{ acc.clientId }}</span>
+              <span class="account-name">{{ acc.accountName }}</span>
+            </div>
+          </div>
+          <div class="account-meta">
+            <div class="meta-item">
+              <span>Status</span>
+              <strong [class]="acc.status === 'CONNECTED' ? 'positive' : 'negative'">● {{ acc.status }}</strong>
+            </div>
+            <div class="meta-item">
+              <span>Last Synced</span>
+              <strong>{{ acc.lastSyncedAt | date:'dd MMM, HH:mm' }}</strong>
+            </div>
+            <div class="meta-item">
+              <span>Trades Synced</span>
+              <strong>{{ acc.totalTradesSynced }}</strong>
+            </div>
+          </div>
+          <div class="account-actions">
+            <button mat-stroked-button (click)="sync(acc.id)" [disabled]="syncing() === acc.id">
+              @if (syncing() === acc.id) {
+                <ng-container><mat-spinner diameter="16" /> Syncing...</ng-container>
+              } @else {
+                <ng-container><mat-icon>sync</mat-icon> Sync Now</ng-container>
+              }
+            </button>
+            <button mat-icon-button color="warn" (click)="disconnect(acc.id)" matTooltip="Disconnect">
+              <mat-icon>link_off</mat-icon>
+            </button>
+          </div>
+        </div>
+      }
+    </section>
+  }
+
+  <!-- Available brokers -->
+  <section class="section">
+    <h2>Available Brokers</h2>
+    <div class="brokers-grid">
+      @for (b of availableBrokers; track b.name) {
+        <div class="broker-card" [class.coming-soon]="b.name !== 'DHAN'">
+          <div class="broker-logo">{{ b.logo }}</div>
+          <div class="broker-info">
+            <h3>{{ b.displayName }}</h3>
+            <p>{{ b.description }}</p>
+          </div>
+          @if (b.name === 'DHAN') {
+            <button mat-stroked-button color="primary">
+              <mat-icon>add</mat-icon> Connect
+            </button>
+          } @else {
+            <span class="coming-soon-badge">Coming Soon</span>
+          }
+        </div>
+      }
+    </div>
+  </section>
+</div>

@@ -1,0 +1,2 @@
+- [Angular setup quirks](angular-setup-quirks.md) — Node patch + zone.js polyfill must be set; npm install requires --legacy-peer-deps
+- [Math in Angular templates](angular-template-math.md) — Math global not available in templates; expose as component property

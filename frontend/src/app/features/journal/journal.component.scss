@@ -1,0 +1,64 @@
+.journal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 16px;
+}
+
+.journal-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: box-shadow 0.2s;
+  &:hover { box-shadow: var(--shadow-md); }
+}
+
+.jcard-header {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  strong { font-size: 16px; font-weight: 700; color: var(--text); display: block; }
+  .jcard-date { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
+  .jcard-pnl { font-size: 18px; font-weight: 700; }
+}
+
+.jcard-emotion {
+  display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text-secondary);
+  mat-icon { font-size: 18px; width: 18px; height: 18px; }
+  .divider { color: var(--border); }
+  .confidence {
+    font-weight: 500;
+    &.conf-high { color: var(--success); }
+    &.conf-medium { color: var(--warning); }
+    &.conf-low { color: var(--error); }
+  }
+}
+
+.jcard-setup {
+  font-size: 12px; color: var(--text-secondary); display: flex; align-items: center; gap: 4px;
+  mat-icon { font-size: 14px; width: 14px; height: 14px; color: var(--primary); }
+}
+
+.jcard-notes { font-size: 13px; color: var(--text); line-height: 1.5; }
+
+.jcard-lessons {
+  display: flex; gap: 8px; align-items: flex-start;
+  background: rgba(21,101,192,0.05); border-radius: var(--radius-sm); padding: 8px 10px;
+  font-size: 12px; color: var(--text); line-height: 1.4;
+  mat-icon { font-size: 16px; width: 16px; height: 16px; color: var(--primary); flex-shrink: 0; margin-top: 1px; }
+}
+
+.jcard-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
+.tag { font-size: 11px; color: var(--text-secondary); background: var(--surface-2); padding: 2px 8px; border-radius: 10px; border: 1px solid var(--border); }
+
+.journal-add-card {
+  border: 2px dashed var(--border); border-radius: var(--radius-md); padding: 32px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+  color: var(--text-secondary); cursor: pointer; transition: border-color 0.2s, color 0.2s;
+  mat-icon { font-size: 36px; width: 36px; height: 36px; opacity: 0.4; }
+  p { font-size: 14px; font-weight: 500; }
+  small { font-size: 12px; }
+  &:hover { border-color: var(--primary); color: var(--primary); mat-icon { opacity: 0.7; } }
+}

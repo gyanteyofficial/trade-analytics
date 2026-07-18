@@ -1,0 +1,55 @@
+<div class="page-container">
+  <div class="page-header">
+    <div><h1>Trading Journal</h1><p>Reflect on your trades and improve your mindset</p></div>
+    <button mat-flat-button color="primary"><mat-icon>add</mat-icon> New Entry</button>
+  </div>
+
+  <div class="journal-grid">
+    @for (j of journals; track j.id) {
+      <div class="journal-card">
+        <div class="jcard-header">
+          <div class="jcard-symbol">
+            <strong>{{ j.symbol }}</strong>
+            <span class="jcard-date">{{ j.date | date:'dd MMM yyyy' }}</span>
+          </div>
+          <div class="jcard-pnl" [class.positive]="j.pnl>=0" [class.negative]="j.pnl<0">
+            {{ j.pnl >= 0 ? '+' : '' }}₹{{ j.pnl | number:'1.0-0' }}
+          </div>
+        </div>
+
+        <div class="jcard-emotion">
+          <mat-icon [style.color]="emotionColor(j.emotion)">{{ emotionIcon(j.emotion) }}</mat-icon>
+          <span>{{ j.emotion }}</span>
+          <span class="divider">·</span>
+          <span class="confidence" [class]="'conf-' + j.confidence.toLowerCase()">{{ j.confidence }} confidence</span>
+        </div>
+
+        <div class="jcard-setup">
+          <mat-icon>lightbulb</mat-icon> {{ j.setup }} · <em>{{ j.strategyName }}</em>
+        </div>
+
+        <p class="jcard-notes">{{ j.notes }}</p>
+
+        @if (j.lessonsLearned) {
+          <div class="jcard-lessons">
+            <mat-icon>school</mat-icon>
+            <span>{{ j.lessonsLearned }}</span>
+          </div>
+        }
+
+        <div class="jcard-tags">
+          @for (tag of j.tags; track tag) {
+            <span class="tag"># {{ tag }}</span>
+          }
+        </div>
+      </div>
+    }
+
+    <!-- Empty slot -->
+    <div class="journal-add-card">
+      <mat-icon>add_circle_outline</mat-icon>
+      <p>Add journal entry</p>
+      <small>Select a trade to annotate</small>
+    </div>
+  </div>
+</div>

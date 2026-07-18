@@ -1,0 +1,87 @@
+<div class="page-container">
+  <div class="page-header">
+    <div><h1>Settings</h1><p>Customize your TradeAnalytics experience</p></div>
+    <button mat-flat-button color="primary" (click)="save()"><mat-icon>save</mat-icon> Save Changes</button>
+  </div>
+
+  <mat-tab-group>
+    <mat-tab label="General">
+      <div class="settings-body">
+        <div class="settings-section">
+          <h3>Appearance</h3>
+          <div class="setting-row">
+            <div><strong>Dark Mode</strong><p>Switch between light and dark theme</p></div>
+            <mat-slide-toggle color="primary" [checked]="isDark()" (change)="toggleTheme()" />
+          </div>
+          <div class="setting-row">
+            <div><strong>Currency</strong><p>Display currency for PnL values</p></div>
+            <mat-form-field appearance="outline" class="mini-field">
+              <mat-select [value]="currency()" (selectionChange)="currency.set($event.value)">
+                @for (c of currencies; track c) { <mat-option [value]="c">{{ c }}</mat-option> }
+              </mat-select>
+            </mat-form-field>
+          </div>
+          <div class="setting-row">
+            <div><strong>Timezone</strong><p>Used for trade timestamps and reports</p></div>
+            <mat-form-field appearance="outline" class="mini-field">
+              <mat-select [value]="timezone()" (selectionChange)="timezone.set($event.value)">
+                @for (t of timezones; track t) { <mat-option [value]="t">{{ t }}</mat-option> }
+              </mat-select>
+            </mat-form-field>
+          </div>
+        </div>
+      </div>
+    </mat-tab>
+
+    <mat-tab label="Risk Settings">
+      <div class="settings-body">
+        <div class="settings-section">
+          <h3>Risk Management</h3>
+          <div class="setting-row">
+            <div><strong>Max Daily Trades</strong><p>Alert when daily trades exceed this limit</p></div>
+            <mat-form-field appearance="outline" class="mini-field">
+              <input matInput type="number" [value]="maxDailyTrades()" (input)="maxDailyTrades.set(+$any($event.target).value)" min="1" max="50">
+            </mat-form-field>
+          </div>
+          <div class="setting-row">
+            <div><strong>Max Daily Loss (₹)</strong><p>Stop trading when daily loss reaches this amount</p></div>
+            <mat-form-field appearance="outline" class="mini-field">
+              <input matInput type="number" [value]="maxDailyLoss()" (input)="maxDailyLoss.set(+$any($event.target).value)">
+            </mat-form-field>
+          </div>
+          <div class="setting-row">
+            <div><strong>Max Drawdown (₹)</strong><p>Alert when cumulative drawdown exceeds this</p></div>
+            <mat-form-field appearance="outline" class="mini-field">
+              <input matInput type="number" [value]="maxDrawdown()" (input)="maxDrawdown.set(+$any($event.target).value)">
+            </mat-form-field>
+          </div>
+          <div class="setting-row">
+            <div><strong>Min Risk:Reward</strong><p>Flag trades with RR below this threshold</p></div>
+            <mat-form-field appearance="outline" class="mini-field">
+              <input matInput type="number" step="0.1" [value]="minRiskReward()" (input)="minRiskReward.set(+$any($event.target).value)">
+            </mat-form-field>
+          </div>
+        </div>
+      </div>
+    </mat-tab>
+
+    <mat-tab label="Notifications">
+      <div class="settings-body">
+        <div class="settings-section">
+          <h3>Notification Preferences</h3>
+          @for (row of [
+            {label:'Daily Loss Limit Reached', sub:'Alert when your daily loss limit is hit', sig: notifyDailyLoss},
+            {label:'Mistake Detected', sub:'Notify when AI detects a trading mistake', sig: notifyMistakes},
+            {label:'Goal Progress', sub:'Updates on your monthly goals', sig: notifyGoals},
+            {label:'Broker Sync', sub:'Confirmation after trade sync completes', sig: notifySync},
+          ]; track row.label) {
+            <div class="setting-row">
+              <div><strong>{{ row.label }}</strong><p>{{ row.sub }}</p></div>
+              <mat-slide-toggle color="primary" [checked]="row.sig()" (change)="row.sig.set($event.checked)" />
+            </div>
+          }
+        </div>
+      </div>
+    </mat-tab>
+  </mat-tab-group>
+</div>

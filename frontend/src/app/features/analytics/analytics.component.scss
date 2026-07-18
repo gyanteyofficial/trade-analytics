@@ -1,0 +1,48 @@
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 24px;
+
+  @media (max-width: 1100px) { grid-template-columns: repeat(3, 1fr); }
+  @media (max-width: 768px)  { grid-template-columns: repeat(2, 1fr); }
+}
+
+.metric-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-shadow: var(--shadow-sm);
+}
+
+.metric-icon {
+  width: 32px; height: 32px; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  mat-icon { font-size: 18px; width: 18px; height: 18px; }
+
+  &.ic-default { background: rgba(21,101,192,0.08); mat-icon { color: var(--primary); } }
+  &.ic-success  { background: var(--success-light); mat-icon { color: var(--success); } }
+  &.ic-error    { background: var(--error-light); mat-icon { color: var(--error); } }
+  &.ic-warning  { background: var(--warning-light); mat-icon { color: var(--warning); } }
+}
+
+.metric-label { font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.4px; color: var(--text-secondary); }
+.metric-value { font-size: 20px; font-weight: 700; color: var(--text); }
+
+.tab-content { padding: 20px 0; }
+
+.weekday-table { margin-top: 16px; }
+.weekday-row {
+  display: grid; grid-template-columns: 60px 1fr 1fr 120px;
+  align-items: center; padding: 12px 0; border-bottom: 1px solid var(--border);
+  font-size: 13px;
+  .day-name { font-weight: 600; color: var(--text); }
+  .day-trades, .day-wr { color: var(--text-secondary); }
+  .day-pnl { font-weight: 600; text-align: right; }
+}
+
+.instr-table { width: 100%; background: var(--surface); }

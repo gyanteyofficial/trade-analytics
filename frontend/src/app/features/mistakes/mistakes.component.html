@@ -1,0 +1,66 @@
+<div class="page-container">
+  <div class="page-header">
+    <div>
+      <h1>Detected Mistakes</h1>
+      <p>AI-powered analysis of your trading behaviour patterns</p>
+    </div>
+  </div>
+
+  <!-- Summary chips -->
+  <div class="summary-chips">
+    <div class="chip high">
+      <mat-icon>error</mat-icon>
+      {{ highCount }} High Severity
+    </div>
+    <div class="chip medium">
+      <mat-icon>warning</mat-icon>
+      {{ mediumCount }} Medium Severity
+    </div>
+    <div class="chip low">
+      <mat-icon>info</mat-icon>
+      {{ lowCount }} Low Severity
+    </div>
+  </div>
+
+  <!-- Mistake cards -->
+  <div class="mistakes-list">
+    @for (m of mistakes; track m.id) {
+      <mat-expansion-panel class="mistake-panel" [class]="'sev-' + m.severity.toLowerCase()">
+        <mat-expansion-panel-header>
+          <mat-panel-title>
+            <div class="panel-title">
+              <mat-icon [class]="'sev-icon sev-' + m.severity.toLowerCase()">{{ severityIcon(m.severity) }}</mat-icon>
+              <span>{{ m.title }}</span>
+            </div>
+          </mat-panel-title>
+          <mat-panel-description>
+            <span class="sev-badge sev-{{ m.severity.toLowerCase() }}">{{ m.severity }}</span>
+            <span class="impact" [class.negative]="m.pnlImpact < 0">{{ fmt(m.pnlImpact) }}</span>
+          </mat-panel-description>
+        </mat-expansion-panel-header>
+
+        <div class="panel-body">
+          <div class="info-row">
+            <mat-icon>description</mat-icon>
+            <div>
+              <div class="info-label">Reason</div>
+              <div class="info-val">{{ m.reason }}</div>
+            </div>
+          </div>
+          <div class="info-row">
+            <mat-icon>lightbulb</mat-icon>
+            <div>
+              <div class="info-label">Suggestion</div>
+              <div class="info-val suggestion">{{ m.suggestion }}</div>
+            </div>
+          </div>
+          <div class="meta-row">
+            <div class="meta"><span>Occurrences</span><strong>{{ m.historicalCount }}×</strong></div>
+            <div class="meta"><span>PnL Impact</span><strong [class.negative]="m.pnlImpact < 0">{{ fmt(m.pnlImpact) }}</strong></div>
+            <div class="meta"><span>Detected</span><strong>{{ m.detectedAt | date:'dd MMM yyyy' }}</strong></div>
+          </div>
+        </div>
+      </mat-expansion-panel>
+    }
+  </div>
+</div>

@@ -27,9 +27,14 @@ outputType = "webview"
 
 [[workflows.workflow.tasks]]
 task = "shell.exec"
-args = "NG_CLI_ANALYTICS=false npm run start -- --host 0.0.0.0 --port 5000 --allowed-hosts"
+args = "cd frontend && NG_CLI_ANALYTICS=false npm run start -- --host 0.0.0.0 --port 5000 --allowed-hosts"
 waitForPort = 5000
 
 [[ports]]
 localPort = 5000
 externalPort = 80
+
+[userenv]
+
+[userenv.shared]
+DHAN_CLIENT_ID = "1102989376"

@@ -1,0 +1,54 @@
+<div class="page-container">
+  <div class="page-header">
+    <div><h1>Reports</h1><p>Generate and export your trading reports</p></div>
+    <div class="export-btns">
+      <button mat-stroked-button (click)="exportCsv()"><mat-icon>table_chart</mat-icon> CSV</button>
+      <button mat-stroked-button><mat-icon>picture_as_pdf</mat-icon> PDF</button>
+      <button mat-flat-button color="primary"><mat-icon>download</mat-icon> Export All</button>
+    </div>
+  </div>
+
+  <mat-tab-group>
+    <mat-tab label="Monthly Report">
+      <div class="report-body">
+        <div class="report-grid">
+          @for (m of monthlyPnl; track m.month) {
+            <div class="report-card">
+              <div class="report-month">{{ m.month }} 2026</div>
+              <div class="report-pnl" [class.positive]="m.pnl>=0" [class.negative]="m.pnl<0">{{ fmt(m.pnl) }}</div>
+              <div class="report-stats">
+                <span>{{ m.trades }} trades</span> · <span>{{ m.winRate }}% WR</span>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    </mat-tab>
+
+    <mat-tab label="Annual Summary">
+      <div class="report-body">
+        <div class="summary-table">
+          @for (row of [
+            {label:'Total Trades', val: a.totalTrades+''},
+            {label:'Winning Trades', val: a.winningTrades+''},
+            {label:'Losing Trades', val: a.losingTrades+''},
+            {label:'Win Rate', val: a.winRate+'%'},
+            {label:'Gross Profit', val: '₹'+a.grossProfit.toLocaleString()},
+            {label:'Gross Loss', val: '-₹'+abs(a.grossLoss).toLocaleString()},
+            {label:'Broker Charges', val: '₹'+a.totalBrokerCharges.toLocaleString()},
+            {label:'Taxes Paid', val: '₹'+a.totalTaxes.toLocaleString()},
+            {label:'Net Profit', val: '₹'+a.netProfit.toLocaleString()},
+            {label:'Max Drawdown', val: '-₹'+abs(a.maxDrawdown).toLocaleString()},
+            {label:'Profit Factor', val: a.profitFactor.toFixed(2)},
+            {label:'Expectancy', val: '₹'+a.expectancy+' per trade'},
+          ]; track row.label) {
+            <div class="sum-row">
+              <span class="sum-label">{{ row.label }}</span>
+              <strong class="sum-val">{{ row.val }}</strong>
+            </div>
+          }
+        </div>
+      </div>
+    </mat-tab>
+  </mat-tab-group>
+</div>

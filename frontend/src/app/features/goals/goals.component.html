@@ -1,0 +1,50 @@
+<div class="page-container">
+  <div class="page-header">
+    <div><h1>Trading Goals</h1><p>Track your targets and stay accountable</p></div>
+    <button mat-flat-button color="primary"><mat-icon>add</mat-icon> Add Goal</button>
+  </div>
+
+  <div class="goals-grid">
+    @for (g of goals; track g.id) {
+      <div class="goal-card" [class]="'status-' + g.status.toLowerCase()">
+        <div class="goal-top">
+          <div class="goal-info">
+            <h3>{{ g.title }}</h3>
+            <p class="goal-period">{{ g.startDate | date:'dd MMM' }} — {{ g.endDate | date:'dd MMM yyyy' }}</p>
+          </div>
+          <span [class]="'status-badge ' + statusColor(g.status)">{{ g.status }}</span>
+        </div>
+
+        <div class="goal-values">
+          <div class="val-current">
+            <span class="val-label">Current</span>
+            <strong>{{ fmt(g.currentValue) }}</strong>
+          </div>
+          <div class="val-target">
+            <span class="val-label">Target</span>
+            <strong>{{ fmt(g.targetValue) }}</strong>
+          </div>
+          <div class="val-pct">
+            <span class="val-label">Progress</span>
+            <strong [class.positive]="g.progressPercent >= 100">{{ g.progressPercent.toFixed(1) }}%</strong>
+          </div>
+        </div>
+
+        <mat-progress-bar
+          [mode]="g.status === 'ACTIVE' ? 'determinate' : 'determinate'"
+          [value]="g.progressPercent > 100 ? 100 : g.progressPercent"
+          [color]="g.status === 'ACHIEVED' ? 'primary' : g.progressPercent < 40 ? 'warn' : 'primary'" />
+
+        @if (g.status === 'ACHIEVED') {
+          <div class="goal-achieved"><mat-icon>emoji_events</mat-icon> Goal Achieved!</div>
+        }
+      </div>
+    }
+
+    <div class="goal-add">
+      <mat-icon>flag</mat-icon>
+      <p>Set a new goal</p>
+      <small>Define profit targets, loss limits, and trade counts</small>
+    </div>
+  </div>
+</div>

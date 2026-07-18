@@ -1,0 +1,29 @@
+.notif-list { display: flex; flex-direction: column; gap: 8px; }
+
+.notif-item {
+  display: flex; align-items: flex-start; gap: 14px; padding: 16px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm); cursor: pointer; transition: box-shadow 0.2s;
+  &.unread { background: rgba(21,101,192,0.03); border-left: 3px solid var(--primary); }
+  &:hover { box-shadow: var(--shadow-md); }
+}
+
+.notif-icon {
+  width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  mat-icon { font-size: 20px; width: 20px; height: 20px; }
+  &.prio-high   { background: var(--error-light); mat-icon { color: var(--error); } }
+  &.prio-medium { background: var(--warning-light); mat-icon { color: var(--warning); } }
+  &.prio-low    { background: rgba(21,101,192,0.08); mat-icon { color: var(--primary); } }
+}
+
+.notif-body { flex: 1; }
+.notif-title { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 2px; }
+.notif-msg { font-size: 13px; color: var(--text-secondary); line-height: 1.4; }
+.notif-time { font-size: 11px; color: var(--text-secondary); margin-top: 4px; }
+.unread-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--primary); flex-shrink: 0; margin-top: 4px; }
+
+.empty-state {
+  text-align: center; padding: 60px; color: var(--text-secondary);
+  mat-icon { font-size: 48px; width: 48px; height: 48px; opacity: 0.3; }
+  p { font-size: 16px; margin-top: 12px; }
+}

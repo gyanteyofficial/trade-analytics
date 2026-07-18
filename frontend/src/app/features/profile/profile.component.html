@@ -1,0 +1,65 @@
+<div class="page-container">
+  <div class="page-header">
+    <div><h1>Profile</h1><p>Manage your account details</p></div>
+    <button mat-flat-button color="primary" (click)="save()"><mat-icon>save</mat-icon> Save</button>
+  </div>
+
+  <div class="profile-layout">
+    <!-- Profile card -->
+    <div class="profile-card">
+      <div class="avatar">
+        <mat-icon class="avatar-icon">account_circle</mat-icon>
+        <button mat-mini-fab color="primary" class="avatar-edit"><mat-icon>edit</mat-icon></button>
+      </div>
+      <h2>{{ user()?.name }}</h2>
+      <p>{{ user()?.email }}</p>
+      <span class="role-badge">{{ user()?.role }}</span>
+
+      <div class="profile-stats">
+        <div class="pstat"><strong>{{ a.totalTrades }}</strong><span>Total Trades</span></div>
+        <div class="pstat"><strong>{{ a.winRate }}%</strong><span>Win Rate</span></div>
+        <div class="pstat" [class.positive]="a.totalPnl>=0" [class.negative]="a.totalPnl<0">
+          <strong>₹{{ (a.totalPnl/1000).toFixed(1) }}k</strong><span>Total PnL</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Edit form -->
+    <div class="profile-form">
+      <div class="form-section">
+        <h3>Personal Information</h3>
+        <mat-form-field appearance="outline" class="w-full">
+          <mat-label>Full Name</mat-label>
+          <input matInput [value]="user()?.name">
+          <mat-icon matPrefix>person</mat-icon>
+        </mat-form-field>
+        <mat-form-field appearance="outline" class="w-full">
+          <mat-label>Email Address</mat-label>
+          <input matInput [value]="user()?.email" type="email">
+          <mat-icon matPrefix>email</mat-icon>
+        </mat-form-field>
+      </div>
+
+      <div class="form-section">
+        <h3>Change Password</h3>
+        <mat-form-field appearance="outline" class="w-full">
+          <mat-label>Current Password</mat-label>
+          <input matInput type="password">
+          <mat-icon matPrefix>lock</mat-icon>
+        </mat-form-field>
+        <mat-form-field appearance="outline" class="w-full">
+          <mat-label>New Password</mat-label>
+          <input matInput type="password">
+          <mat-icon matPrefix>lock_reset</mat-icon>
+        </mat-form-field>
+      </div>
+
+      <div class="danger-zone">
+        <h3>Danger Zone</h3>
+        <button mat-stroked-button color="warn">
+          <mat-icon>delete_forever</mat-icon> Delete Account
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

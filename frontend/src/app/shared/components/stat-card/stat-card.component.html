@@ -1,0 +1,16 @@
+<div class="stat-card" [class]="'color-' + color()">
+  <div class="stat-card__header">
+    <span class="stat-card__title">{{ title() }}</span>
+    <div class="stat-card__icon-wrap">
+      <mat-icon>{{ icon() }}</mat-icon>
+    </div>
+  </div>
+  <div class="stat-card__value">{{ value() }}</div>
+  @if (sub()) {
+    <div class="stat-card__sub" [class.up]="trend() === 'up'" [class.down]="trend() === 'down'">
+      @if (trend() === 'up') { <mat-icon class="trend-icon">trending_up</mat-icon> }
+      @if (trend() === 'down') { <mat-icon class="trend-icon">trending_down</mat-icon> }
+      {{ sub() }}
+    </div>
+  }
+</div>
