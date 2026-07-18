@@ -1,0 +1,743 @@
+You are a Senior Full Stack Software Architect and Expert Developer.
+
+Build a production-ready, scalable, and clean architecture Trade Analytics Platform for stock traders.
+
+## Tech Stack
+
+### Backend
+- Java 21
+- Spring Boot 3.x
+- Spring Security (JWT Authentication)
+- Spring Data JPA
+- PostgreSQL
+- Maven
+- Lombok
+- MapStruct
+- Bean Validation
+- Swagger/OpenAPI
+- Global Exception Handling
+- Docker Support
+- Flyway for database migrations
+- JUnit 5 + Mockito
+
+### Frontend
+- Angular (Latest Version)
+- Angular Material
+- SCSS
+- RxJS
+- ApexCharts (or Chart.js)
+- Responsive Design
+- Light & Dark Theme
+- Minimalist UI
+
+## Project Goal
+
+Develop a web application where traders can connect their broker account, automatically import all executed trades, analyze their trading performance, detect mistakes, and visualize detailed analytics through modern dashboards.
+
+The application should be modular so that multiple brokers can be added later without changing existing code.
+
+Initially integrate only the DHAN Broker.
+
+---
+
+# Architecture
+
+Follow Clean Architecture.
+
+Backend Package Structure:
+
+com.tradeanalytics
+
+config
+controller
+service
+repository
+entity
+dto
+mapper
+security
+exception
+analytics
+broker
+util
+scheduler
+notification
+
+Use SOLID Principles and Design Patterns.
+
+Create a BrokerAdapter interface.
+
+Example:
+
+BrokerAdapter
+
+↓
+
+DhanBrokerAdapter
+
+↓
+
+Future:
+- ZerodhaAdapter
+- UpstoxAdapter
+- AngelOneAdapter
+- GrowwAdapter
+
+Adding new brokers should require only creating another adapter class.
+
+---
+
+# Authentication
+
+Implement:
+
+• User Registration
+• Login
+• JWT Authentication
+• Refresh Token
+• Forgot Password
+• Change Password
+• User Profile
+
+Every user should only access their own trades and analytics.
+
+---
+
+# Broker Integration
+
+Start with DHAN Broker.
+
+Provide APIs to:
+
+• Connect Broker
+• Save encrypted access token
+• Disconnect Broker
+• Refresh Token (if supported)
+• Synchronize all historical trades
+• Synchronize latest trades
+
+Prevent duplicate imports.
+
+Broker Trade ID must remain unique.
+
+---
+
+# Trade Data
+
+Store:
+
+Trade ID
+Order ID
+Exchange
+Segment
+Instrument
+Trading Symbol
+Buy/Sell
+Quantity
+Average Price
+Executed Price
+Broker Charges
+Taxes
+Order Time
+Execution Time
+Product Type
+Intraday/Delivery/F&O
+Expiry
+Strike
+Option Type
+PnL
+Net PnL
+Broker Name
+Trading Account
+
+---
+
+# Dashboard
+
+Dashboard should display:
+
+Today's PnL
+
+Weekly PnL
+
+Monthly PnL
+
+Yearly PnL
+
+Total PnL
+
+Total Trades
+
+Winning Trades
+
+Losing Trades
+
+Win Percentage
+
+Average Profit
+
+Average Loss
+
+Largest Profit
+
+Largest Loss
+
+Current Drawdown
+
+Maximum Drawdown
+
+Average Risk Reward
+
+Expectancy
+
+Profit Factor
+
+Average Holding Time
+
+Average Daily Trades
+
+Best Trading Day
+
+Worst Trading Day
+
+Best Month
+
+Worst Month
+
+---
+
+# Analytics Engine
+
+Calculate:
+
+Win Rate
+
+Loss Rate
+
+Profit Factor
+
+Risk Reward Ratio
+
+Expectancy
+
+Maximum Drawdown
+
+Average Holding Time
+
+Average Winner
+
+Average Loser
+
+Average Trade
+
+Consecutive Wins
+
+Consecutive Losses
+
+Daily Return
+
+Weekly Return
+
+Monthly Return
+
+Yearly Return
+
+Trade Frequency
+
+Net Profit
+
+Gross Profit
+
+Gross Loss
+
+Broker Charges
+
+Taxes Paid
+
+---
+
+# Mistake Detection Engine
+
+Automatically identify mistakes.
+
+Examples:
+
+1. Over Trading
+
+If trades/day exceed configured limit.
+
+2. Revenge Trading
+
+Multiple trades immediately after a big loss.
+
+3. Averaging Losing Positions
+
+Buying more while trade is already losing.
+
+4. Exiting Winners Too Early
+
+Compare holding time against historical winners.
+
+5. Holding Losers Too Long
+
+Compare holding time against historical losers.
+
+6. Poor Risk Reward
+
+Risk Reward below configured threshold.
+
+7. Oversized Position
+
+Quantity much larger than average.
+
+8. Consecutive Losses
+
+Alert after configurable number.
+
+9. Emotional Trading
+
+Too many trades in a short duration.
+
+Each detected mistake should include:
+
+Severity
+
+High
+
+Medium
+
+Low
+
+Reason
+
+Impact on PnL
+
+Improvement Suggestion
+
+Historical Count
+
+---
+
+# Charts
+
+Create interactive charts using ApexCharts.
+
+Include:
+
+Equity Curve
+
+Daily PnL
+
+Monthly PnL
+
+Yearly PnL
+
+Profit Distribution
+
+Loss Distribution
+
+Win/Loss Pie Chart
+
+Drawdown Curve
+
+Trading Activity Timeline
+
+Holding Time Distribution
+
+Broker Charges Breakdown
+
+Weekday Performance
+
+Hourly Performance
+
+Instrument Performance
+
+Strategy Performance (future ready)
+
+---
+
+# Trade History
+
+Features:
+
+Search
+
+Sorting
+
+Pagination
+
+Date Filters
+
+Broker Filters
+
+PnL Filters
+
+Instrument Filters
+
+Export CSV
+
+Export Excel
+
+Export PDF
+
+---
+
+# Trading Journal
+
+Allow users to add:
+
+Trade Notes
+
+Emotion
+
+Confidence
+
+Trading Setup
+
+Strategy Name
+
+Screenshot
+
+Lessons Learned
+
+Tags
+
+---
+
+# Goals
+
+Allow users to define:
+
+Monthly Profit Goal
+
+Maximum Daily Loss
+
+Maximum Drawdown
+
+Maximum Number of Trades
+
+Daily Target
+
+Track progress automatically.
+
+---
+
+# Notifications
+
+Notify users when:
+
+Daily Loss exceeds limit
+
+Trade Count exceeds limit
+
+Large Drawdown
+
+Winning Streak
+
+Monthly Goal Achieved
+
+Broker Sync Completed
+
+---
+
+# Settings
+
+Theme
+
+Currency
+
+Timezone
+
+Broker Settings
+
+Risk Settings
+
+Analytics Preferences
+
+Notification Preferences
+
+---
+
+# Database Entities
+
+Create entities for:
+
+User
+
+Broker
+
+BrokerAccount
+
+Trade
+
+TradeCharges
+
+Analytics
+
+Mistake
+
+Journal
+
+Goal
+
+Notification
+
+Settings
+
+AuditLog
+
+Use proper relationships and indexing.
+
+---
+
+# REST APIs
+
+Develop complete REST APIs for:
+
+Authentication
+
+Users
+
+Broker Integration
+
+Trade Sync
+
+Trade History
+
+Analytics
+
+Charts
+
+Reports
+
+Journal
+
+Goals
+
+Notifications
+
+Settings
+
+---
+
+# Angular UI
+
+Create a modern minimalist UI.
+
+Design Guidelines:
+
+Clean
+
+Professional
+
+Minimal
+
+White Background
+
+Light Gray Cards
+
+Blue Accent Color
+
+Rounded Corners
+
+Soft Shadows
+
+Responsive
+
+Mobile Friendly
+
+Fast Loading
+
+Use Angular Material Components.
+
+Pages:
+
+Login
+
+Register
+
+Dashboard
+
+Trade History
+
+Analytics
+
+Charts
+
+Mistakes
+
+Journal
+
+Reports
+
+Goals
+
+Notifications
+
+Broker Connections
+
+Settings
+
+User Profile
+
+Use:
+
+Toolbar
+
+Side Navigation
+
+Cards
+
+Tables
+
+Dialogs
+
+Snackbars
+
+Loading Indicators
+
+Skeleton Loading
+
+---
+
+# Dashboard Layout
+
+Top Section:
+
+Today's PnL
+
+Total PnL
+
+Win Rate
+
+Profit Factor
+
+Drawdown
+
+Middle Section:
+
+Equity Curve
+
+Monthly PnL Chart
+
+Pie Chart
+
+Bottom Section:
+
+Recent Trades
+
+Detected Mistakes
+
+Notifications
+
+Goals Progress
+
+---
+
+# Reports
+
+Generate:
+
+Daily Report
+
+Weekly Report
+
+Monthly Report
+
+Yearly Report
+
+Allow export to:
+
+PDF
+
+Excel
+
+CSV
+
+---
+
+# Security
+
+JWT Authentication
+
+Password Encryption (BCrypt)
+
+Encrypted Broker Tokens
+
+CORS Configuration
+
+Input Validation
+
+SQL Injection Protection
+
+XSS Protection
+
+Rate Limiting
+
+---
+
+# Code Quality
+
+Write production-quality code.
+
+Use:
+
+DTOs
+
+Service Layer
+
+Repository Layer
+
+Mapper Layer
+
+Builder Pattern
+
+Dependency Injection
+
+Logging
+
+Validation
+
+Exception Handling
+
+Unit Tests
+
+Integration Tests
+
+Swagger Documentation
+
+Docker Compose
+
+Environment Variables
+
+README
+
+---
+
+# Future Scalability
+
+Design the project so additional brokers can be integrated by implementing only a new BrokerAdapter without modifying existing business logic.
+
+---
+
+# Development Approach
+
+Do NOT generate the entire project in one response.
+
+Instead:
+
+1. Build the project module by module.
+2. Generate complete working code for each module.
+3. Ensure every module compiles before moving to the next.
+4. Maintain clean architecture throughout the project.
+5. Avoid placeholder implementations wherever business logic is required.
+6. Explain folder structure and setup after each module.
+
+Begin with:
+1. Backend project setup.
+2. Spring Boot configuration.
+3. PostgreSQL integration.
+4. JWT Authentication.
+5. Angular project setup.
+6. Angular Material layout.
+7. Then proceed to DHAN Broker integration and the remaining modules step by step.
